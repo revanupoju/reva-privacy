@@ -3,67 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reva - Privacy Policy & Terms</title>
+  <title>Reva - Privacy Policy</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0E0D12;
-      color: #F4EFE6;
-      line-height: 1.7;
-      padding: 40px 20px;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    h1 { font-size: 2rem; margin-bottom: 8px; color: #4A91D9; }
-    h2 { font-size: 1.4rem; margin: 32px 0 12px; color: #F4EFE6; }
-    h3 { font-size: 1.1rem; margin: 24px 0 8px; color: #F4EFE6; }
-    p, li { color: #9B93A0; margin-bottom: 12px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0E0D12; color: #F4EFE6; line-height: 1.7; padding: 40px 20px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 32px; margin-bottom: 8px; }
+    h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; color: #4A91D9; }
+    p, li { font-size: 15px; color: #9B93A0; margin-bottom: 12px; }
     ul { padding-left: 20px; }
-    a { color: #4A91D9; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .updated { color: #6A6470; font-size: 0.85rem; margin-bottom: 32px; }
-    .divider { border: none; border-top: 1px solid #2A2830; margin: 48px 0; }
-    .nav { display: flex; gap: 24px; margin-bottom: 40px; }
-    .nav a { font-weight: 600; }
-    .contact { background: #17161D; border: 1px solid #2A2830; border-radius: 12px; padding: 20px; margin-top: 32px; }
+    .date { font-size: 13px; color: #6A6470; margin-bottom: 32px; }
+    a { color: #4A91D9; }
   </style>
 </head>
 <body>
+  <div class="container">
+    <h1>Privacy Policy</h1>
+    <p class="date">Last updated: April 28, 2026</p>
 
-  <h1>reva</h1>
-  <div class="nav">
-    <a href="#privacy">Privacy Policy</a>
-    <a href="#terms">Terms of Service</a>
-  </div>
+    <p>Reva ("we", "our", "the app") is an AI-powered personal finance companion. Your privacy is important to us. This policy explains what data we collect, how we use it, and your rights.</p>
 
-  <!-- PRIVACY POLICY -->
-  <section id="privacy">
-    <h2>Privacy Policy</h2>
-    <p class="updated">Last updated: April 28, 2026</p>
-
-    <h3>What We Collect</h3>
+    <h2>What We Collect</h2>
     <ul>
       <li><strong>Google account info</strong> (name, email, profile photo) — for authentication only</li>
-      <li><strong>Bank SMS notifications</strong> — parsed locally on your device to extract transaction data</li>
-      <li><strong>Gmail metadata</strong> — salary slip and bill counts (email bodies are not stored)</li>
-      <li><strong>Savings goals</strong> — synced to our secure database</li>
-      <li><strong>Profile answers</strong> (name, salary, bank, savings target) — stored locally on device</li>
+      <li><strong>Bank SMS notifications</strong> — parsed locally on your device to extract transaction data. We use Android's Notification Listener Service, not READ_SMS.</li>
+      <li><strong>Savings goals</strong> — synced to our secure database (Supabase) so they persist across devices</li>
+      <li><strong>Profile answers</strong> (name, salary, bank, savings target) — stored locally on your device</li>
+      <li><strong>Learning progress</strong> (XP, completed lessons) — stored locally on your device</li>
     </ul>
 
-    <h3>What We Don't Collect</h3>
+    <h2>What We Don't Collect</h2>
     <ul>
       <li>We do <strong>not</strong> upload your SMS or transaction data to any server</li>
-      <li>We do <strong>not</strong> read your full email content</li>
+      <li>We do <strong>not</strong> read your full SMS inbox — only bank notification alerts</li>
       <li>We do <strong>not</strong> share your data with third parties</li>
       <li>We do <strong>not</strong> sell your data</li>
       <li>We do <strong>not</strong> use your data for advertising</li>
     </ul>
 
-    <h3>AI Processing</h3>
+    <h2>AI Processing</h2>
     <p>When you chat with Reva, your questions and relevant financial context are sent to AI providers (Cerebras, Groq, Google) to generate responses. No raw SMS or full transaction history is sent — only aggregated summaries needed to answer your specific question.</p>
 
-    <h3>Data Storage</h3>
+    <h2>Data Storage</h2>
     <ul>
       <li><strong>Transaction data:</strong> device only (AsyncStorage)</li>
       <li><strong>Goals:</strong> encrypted in Supabase (row-level security per user)</li>
@@ -71,43 +52,14 @@
       <li><strong>Authentication:</strong> Supabase Auth (Google OAuth)</li>
     </ul>
 
-    <h3>Your Rights</h3>
-    <p>You can revoke notification access, Gmail access, or delete your account at any time. Uninstalling the app removes all local data. For server-side data deletion, contact us.</p>
+    <h2>Notification Listener Access</h2>
+    <p>Reva uses Android's Notification Listener Service to read bank SMS notifications as they arrive. This is used solely to parse and categorize your financial transactions. You can revoke this access at any time via Android Settings > Notification Access.</p>
 
-    <div class="contact">
-      <strong>Contact:</strong> <a href="mailto:revaappofficial@gmail.com">revaappofficial@gmail.com</a>
-    </div>
-  </section>
+    <h2>Your Rights</h2>
+    <p>You can revoke notification access, sign out, or delete your account at any time. Uninstalling the app removes all local data. For server-side data deletion, contact us.</p>
 
-  <hr class="divider">
-
-  <!-- TERMS OF SERVICE -->
-  <section id="terms">
-    <h2>Terms of Service</h2>
-    <p class="updated">Last updated: April 28, 2026</p>
-
-    <h3>1. Acceptance</h3>
-    <p>By using Reva, you agree to these terms. If you don't agree, please don't use the app.</p>
-
-    <h3>2. What Reva Does</h3>
-    <p>Reva is an AI-powered personal finance companion. It reads your bank SMS notifications and Gmail (with your permission) to help you understand your spending, track goals, and simulate credit scenarios. Reva does not provide financial advice, investment recommendations, or credit decisions.</p>
-
-    <h3>3. Your Data</h3>
-    <p>All financial data (SMS, spending) is processed locally on your device. We do not upload, store, or share your transaction data on any server. Your Google account is used only for authentication. Goals are synced to our secure database so they persist across devices.</p>
-
-    <h3>4. AI Responses</h3>
-    <p>Reva uses AI to answer your questions. While we ground all responses in your actual data, AI can make mistakes. Do not rely solely on Reva for financial decisions. Always verify important numbers independently.</p>
-
-    <h3>5. Account</h3>
-    <p>You can delete your account and all associated data at any time by signing out and uninstalling the app. Contact <a href="mailto:revaappofficial@gmail.com">revaappofficial@gmail.com</a> for any data deletion requests.</p>
-
-    <h3>6. Changes</h3>
-    <p>We may update these terms. Continued use of Reva after changes means you accept the new terms.</p>
-
-    <div class="contact">
-      <strong>Contact:</strong> <a href="mailto:revaappofficial@gmail.com">revaappofficial@gmail.com</a>
-    </div>
-  </section>
-
+    <h2>Contact</h2>
+    <p>Questions or data deletion requests? Email us at <a href="mailto:revaappofficial@gmail.com">revaappofficial@gmail.com</a></p>
+  </div>
 </body>
 </html>
